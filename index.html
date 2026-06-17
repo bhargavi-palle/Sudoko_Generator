@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sudoku Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Sudoku Puzzle Generator</h1>
+      <p class="subtitle">Generates a solved grid, then removes cells to create a playable puzzle.</p>
+    </header>
+
+    <section class="controls" aria-label="Sudoku controls">
+      <div class="control">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+          <option value="expert">Expert</option>
+        </select>
+      </div>
+
+      <div class="control actions">
+        <button id="newPuzzleBtn" type="button">New Puzzle</button>
+        <button id="checkBtn" type="button" class="secondary">Check</button>
+        <button id="clearBtn" type="button" class="secondary">Clear</button>
+      </div>
+
+      <div class="status" role="status" aria-live="polite">
+        <span id="statusText">Ready.</span>
+      </div>
+    </section>
+
+    <section class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
+      <div class="notes" aria-label="Notes">
+        <div class="legend">
+          <div><span class="dot given"></span> Given</div>
+          <div><span class="dot user"></span> Your input</div>
+          <div><span class="dot wrong"></span> Wrong</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="help">
+      <h2>How to play</h2>
+      <ul>
+        <li>Click a cell and type 1–9.</li>
+        <li>Use Backspace/Delete to clear your input.</li>
+        <li>The generator guarantees the filled solution is valid.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,164 @@
+:root{
+  --bg:#0b1220;
+  --panel:#111a2e;
+  --grid:#d9e2ff;
+  --text:#eaf1ff;
+  --muted:#aab7e6;
+  --accent:#6aa6ff;
+  --accent2:#6dffb2;
+  --danger:#ff5c7a;
+  --cell:#0f1830;
+  --cellGiven:#0c1636;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: radial-gradient(1200px 800px at 20% 10%, rgba(106,166,255,.25), transparent 55%),
+              radial-gradient(900px 600px at 80% 30%, rgba(109,255,178,.15), transparent 55%),
+              var(--bg);
+  color:var(--text);
+}
+
+.app{
+  max-width:980px;
+  margin: 28px auto;
+  padding: 0 16px 40px;
+}
+
+.header h1{margin:0 0 6px}
+.subtitle{margin:0; color:var(--muted)}
+
+.controls{
+  margin-top:18px;
+  background: rgba(17,26,46,.8);
+  border:1px solid rgba(217,226,255,.12);
+  border-radius:14px;
+  padding:14px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  box-shadow: var(--shadow);
+}
+
+.control label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px}
+.control select{
+  background:#0f1830;
+  color:var(--text);
+  border:1px solid rgba(217,226,255,.18);
+  border-radius:10px;
+  padding:10px 12px;
+  outline:none;
+  min-width:160px;
+}
+
+.actions{display:flex; gap:10px; align-items:flex-end}
+button{
+  cursor:pointer;
+  border-radius:10px;
+  padding:10px 14px;
+  border:1px solid rgba(217,226,255,.18);
+  background: rgba(106,166,255,.15);
+  color:var(--text);
+  font-weight:600;
+}
+button:hover{background: rgba(106,166,255,.25)}
+button.secondary{background: rgba(217,226,255,.08)}
+button.secondary:hover{background: rgba(217,226,255,.14)}
+
+.status{margin-left:auto; color:var(--muted); font-weight:600}
+
+.board-wrap{
+  margin-top:18px;
+  background: rgba(17,26,46,.8);
+  border:1px solid rgba(217,226,255,.12);
+  border-radius:14px;
+  padding:14px;
+  box-shadow: var(--shadow);
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+
+.board{
+  width:min(540px, 90vw);
+  aspect-ratio:1/1;
+  display:grid;
+  grid-template-columns: repeat(9, 1fr);
+  border-radius:12px;
+  overflow:hidden;
+  border:2px solid rgba(217,226,255,.22);
+}
+
+.cell{
+  width:100%;
+  height:100%;
+  background: rgba(15,24,48,.6);
+  border:1px solid rgba(217,226,255,.11);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.cell input{
+  width:100%;
+  height:100%;
+  text-align:center;
+  font-size: clamp(16px, 2.2vw, 22px);
+  background:transparent;
+  border:none;
+  outline:none;
+  color:var(--text);
+  font-weight:700;
+}
+
+/* thicker lines per subgrid */
+.cell:nth-child(9n+1){border-left-width:2px;}
+.cell:nth-child(9n){border-right-width:2px;}
+.cell:nth-child(-n+9){border-top-width:2px;}
+.cell:nth-child(n+73){border-bottom-width:2px;}
+
+/* vertical subgrid boundaries */
+.cell:nth-child(3n+1){border-left-width:2px;}
+.cell:nth-child(3n){border-right-width:2px;}
+
+/* horizontal subgrid boundaries */
+.cell:nth-child(n+19):nth-child(-n+27){border-top-width:2px;}
+.cell:nth-child(n+46):nth-child(-n+54){border-top-width:2px;}
+
+.cell.given{background: rgba(12,22,54,.85)}
+.cell.given input{color: var(--text)}
+.cell.user input{color: var(--accent)}
+
+.cell.wrong{
+  background: rgba(255,92,122,.15);
+  border-color: rgba(255,92,122,.4);
+}
+
+.notes{
+  flex:1;
+  min-width: 220px;
+  color:var(--muted);
+}
+.legend{display:flex; flex-direction:column; gap:10px; font-weight:600}
+.dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:middle}
+.dot.given{background: rgba(217,226,255,.55)}
+.dot.user{background: rgba(106,166,255,.75)}
+.dot.wrong{background: rgba(255,92,122,.85)}
+
+.help{margin-top:18px; padding: 0 2px; color:var(--muted)}
+.help h2{margin:0 0 10px; color:var(--text)}
+.help ul{margin:0; padding-left:18px}
+
+@media (max-width:720px){
+  .status{margin-left:0; width:100%}
+  .controls{align-items:flex-start}
+  .actions{width:100%}
+}
+
